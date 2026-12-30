@@ -30,14 +30,34 @@ On Windows, write `.\board64-fide-tools.exe` instead of `./board64-fide-tools`.
 ./board64-fide-tools version
 ```
 
-The checker prints JSON. `valid` is `true` when nothing differs; a difference is a result, not a
-failure, so the exit code is still 0. `--final-tie-policy` says how the tournament settles players
-still tied after the last tie-break: `shared`, or `draw-lots` with `--lot-order`.
+The checker prints JSON. `valid` is `true` when nothing differs, and the exit code is then 0; it
+is 1 when something differs, and 2 or more when the check could not be done.
+
+`--final-tie-policy` says how the tournament settles players still tied after the last tie-break:
+`shared`, or `draw-lots` with `--lot-order`.
 
 Each command lists its flags with `--help`.
+
+## Try it
+
+Two invented tournaments of 12 players come in `examples`:
+
+- `correct.trf`: the checker answers `"valid":true`.
+- `wrong-pairing.trf`: the same tournament with two games of round 5 swapped. The checker answers
+  `"valid":false`, names both games and the ranks that change, and exits 1.
+
+```sh
+./board64-fide-tools ptc examples/wrong-pairing.trf --final-tie-policy shared
+```
 
 ## Status
 
 These tools have not received FIDE acceptance. The pairing helper is
 [bbpPairings](https://github.com/BieremaBoyzProgramming/bbpPairings), by Jeremy Bierema, with
-Board64's patches, under the Apache License 2.0. Each archive carries `NOTICE` and the licenses.
+Board64's changes, under the Apache License 2.0: see [NOTICE](NOTICE).
+
+## Terms
+
+Free to use and to share unchanged, not to sell or modify: see [LICENSE](LICENSE). Third-party
+parts keep their own licenses, which each archive carries. This repository holds the programs, not
+their source code, except the correction to bbpPairings in `patches`, which is another author's.

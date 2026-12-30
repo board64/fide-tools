@@ -1,0 +1,21 @@
+Board64 FIDE tools
+Copyright 2026 Board64 contributors
+
+This product includes bbpPairings, Copyright 2016-2026 Jeremy Bierema,
+licensed under the Apache License, Version 2.0, reproduced in LICENSES/:
+
+  https://github.com/BieremaBoyzProgramming/bbpPairings
+  version 6.0.0, commit 16a000f9811de322b0e835d5643198226165b5a9
+
+The bbpPairings program included is a modified version: Board64 changed
+src/swisssystems/dutch.cpp. One of the changes is not Board64's: it is upstream
+pull request 39, by timothyarmes, included whole in patches/ under the same
+license:
+
+  https://github.com/BieremaBoyzProgramming/bbpPairings/pull/39
+
+LICENSES/ also holds the licenses of the Go, musl or MinGW-w64 code linked into
+the programs.
+
+The inclusion of bbpPairings does not imply FIDE approval, acceptance,
+certification, or endorsement of Board64 FIDE tools.
